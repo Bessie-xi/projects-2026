@@ -1,0 +1,5 @@
+repo: "sd5913/sendhome"
+title: "Send Fish Home"
+description: "Get three fish home through a series of platform puzzles."
+action: play
+link: "https://sd5913.github.io/sendhome/game/?level=level-1"
