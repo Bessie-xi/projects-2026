@@ -1,14 +1,22 @@
 # SD5913 · 2026 Student Projects
 
-A public, static showcase for Programming for Artists and Designers at PolyU School of Design. Every public team repo on the starter list has a card. This repo links out to projects; it does not build or run them and has no connection to the student registry database.
+**[View the live showcase →](https://sd5913.github.io/projects-2026/)**
 
-## For each team: make one pull request
+Explore student projects from Programming for Artists and Designers at PolyU School of Design. Each team already has a card. This repo publishes the showcase; teams host their own demos and downloads.
 
-1. Find your team's file in `projects/`. The file name is based on your team's GitHub repo.
-2. If you have Write access, create a branch in this repo from `main`, such as `elemental-journey/showcase`. Without Write access, use the same steps in a fork. Use GitHub’s pencil button to edit the YAML on that branch, not `main`. Keep `repo:` as it is. Add an optional thumbnail in `assets/` on the same branch. Ask a teammate to check the demo URL while signed out.
-3. Open one PR into `sd5913/projects-2026:main` with your YAML and optional image. Leave the PR for the instructor to review and merge. If you make no edits, your existing Source card will still be shown.
+## Update your team's card
 
-Example:
+Submit **one pull request per team** with your project's info and an optional thumbnail. You can do it all in GitHub, without a local setup.
+
+### 1. Create a branch
+
+In this repo, open the branch menu, start from `main`, and create a branch such as `elemental-journey/showcase`. If GitHub won't let you create a branch here, click **Fork** and create the branch in your fork instead.
+
+### 2. Edit your YAML and add an image
+
+On your branch, find your team's `.yml` file in [`projects/`](projects/) and click the pencil icon. Keep `repo` unchanged. Update your title and add a short description that tells visitors what they can do. Commit to your branch.
+
+For a thumbnail, stay on the same branch and open [`assets/`](assets/). Choose **Add file → Upload files**, upload a JPG, PNG, WebP or AVIF under 2 MB, and commit it. Use a unique lowercase filename based on your project. Put the exact path in `image` and describe what's visible in `image_alt`. Only upload artwork you have permission to share.
 
 ```yaml
 repo: sd5913/No-Idea-project
@@ -18,25 +26,29 @@ image: assets/elemental-journey.webp
 image_alt: A tiny explorer on a jungle pathway.
 action: play
 link: https://sd5913.github.io/No-Idea-project/
-credits: Team name or preferred public credits
 ```
 
-- Only `repo` and `title` are required. Use `play`, `watch`, or `download` with a public HTTPS link. Omit both `action` and `link` for a Source-only card. Source is always included.
-- A thumbnail is optional. Use your own image or one you can share, in JPG, PNG, WebP or AVIF, under 2 MB. Give it useful alt text. Leave out `image` and `image_alt` if using the default art.
-- Confirm any public team credits with teammates. Don't include student IDs, private links or credentials. If a demo needs an account, camera or a second player, put that in the description or use a walkthrough instead.
-- You don't need to set up GitHub Actions. This repo checks your card and builds a downloadable preview on the PR.
+- **Demo:** Use `play`, `watch` or `download` with a public HTTPS link. Ask a teammate to open it while signed out. If it needs an account, camera or second player, say so in the description.
+- **No demo or image yet?** Leave out both `action` and `link` for a Source-only card. Leave out both `image` and `image_alt` to use the default artwork.
+- **Credits:** The optional `credits` field is public. Agree on the credit line with your team. Don't include student IDs, private links or credentials.
+
+### 3. Open your pull request
+
+1. Open [**Pull requests**](https://github.com/sd5913/projects-2026/pulls) → **New pull request**. Set the base to `sd5913/projects-2026:main` and compare it with your branch. For a fork, click **compare across forks** and select your fork and branch.
+2. Use a title like **Update showcase card: Elemental Journey**. In **Files changed**, make sure the PR contains only your team's YAML and optional thumbnail. Mention the demo link and anything the reviewer needs to test it.
+3. Wait for **Validate cards and build**. You can download the `showcase-preview` artifact from the workflow run. If you need to fix anything, commit to the same branch; the PR updates automatically. Leave the merge to the instructor. Your changes go live after the merge and Pages deployment.
 
 ## For the instructor
 
-This package is for the public `sd5913/projects-2026` repository. Start it with a README so there is a `main` branch, then stage the showcase files in a setup PR. In **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**. Keep `main` protected using the gatekeeper settings below. Merging the setup PR runs the standard Pages deployment with no Cloudflare credentials; future content merges work the same way. If the first run precedes enabling Pages, use **Actions → Check and publish showcase → Run workflow** on `main`.
+Review that each PR touches only that team's YAML and thumbnail, that the team can share its art and credits, and that any demo link works for visitors. A PR preview is a downloadable artifact, not a public deployment.
 
-Confirm the first public deployment at `https://sd5913.github.io/projects-2026/` before merging the separate student registry link. Review team PRs for the right manifest and image only, permissions for the art and credits, and visitor-safe links. The preview is a PR artifact, not a production deployment.
+### Repository access and publishing
 
-### Direct student branches and a protected `main`
+1. Before granting Write, protect `main`: require pull requests and the **Validate cards and build** check, restrict who can push or merge to `@venetanji`, leave force pushes and deletions disabled, and enable **Do not allow bypassing the above settings**.
+2. Grant the `2026-cohort` team **Write** on this repository only. Don't change organization-wide permissions. Check that a student can push a topic branch but can't push or merge to `main`.
+3. `.github/CODEOWNERS` requests the instructor's review. The push restriction enforces who can merge. If you also require approvals, designate a backup reviewer: GitHub doesn't let PR authors approve their own PRs.
 
-1. Before granting Write, protect only `main`: require pull requests, require the **Validate cards and build** check from GitHub Actions, and restrict who can push or merge to the instructor (`@venetanji`). Leave force push and deletion disabled. Enable **Do not allow bypassing the above settings** to keep the pull-request and CI gates in effect for admins too. Check that the `github-pages` environment allows deployments from `main` only.
-2. Grant **Write** to the course student team on **this repository only**. Do not change organization base permissions. Check a student account can create a topic branch but cannot push or merge to `main`.
-3. `.github/CODEOWNERS` requests the instructor’s review. With only one gatekeeper, don’t make his own approval a required review on every PR: GitHub doesn’t let authors approve their own PRs. The push restriction is what gives him the gate. If required approvals are desired as well, designate a backup reviewer first.
+In **Settings → Pages**, use **GitHub Actions** as the source and limit the `github-pages` environment to `main`. If a deployment needs to be rerun, use **Actions → Check and publish showcase → Run workflow** on `main`.
 
 ## Local checks and preview
 
