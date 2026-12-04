@@ -1,3 +1,5 @@
 repo: "sd5913/ReBear-go-interactive-DIY-app"
 title: "ReBear-go"
 description: "Give your old clothes a second life. Customize your own teddy bear with different fabrics, preview your design in 3D, and turn it into a handmade companion."
+image: assets/rebear-cover.png
+image_alt: "The ReBear home screen showing a patchwork teddy bear."
